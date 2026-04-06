@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulsePantry — Bio-Smart Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f7faf8;
+    --green-100: #e8f5ee;
+    --green-200: #c8e6d4;
+    --green-400: #4caf7d;
+    --green-500: #2d9a5f;
+    --green-600: #1d7a48;
+    --blue-100: #e3f0ff;
+    --blue-400: #4a90e2;
+    --blue-500: #2171c7;
+    --gray-100: #f0f4f2;
+    --gray-200: #e2e8e4;
+    --gray-400: #9aada3;
+    --gray-600: #5a7066;
+    --gray-800: #1e2d28;
+    --dark: #0d1f18;
+    --text: #1a2e24;
+    --text-muted: #6b8a7a;
+    --accent: #4caf7d;
+    --accent-blue: #4a90e2;
+    --shadow-sm: 0 2px 12px rgba(13,31,24,0.06);
+    --shadow-md: 0 8px 32px rgba(13,31,24,0.10);
+    --shadow-lg: 0 20px 60px rgba(13,31,24,0.14);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 24px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--gray-200);
+    animation: fadeDown 0.6s ease both;
+  }
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:none; } }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .nav-logo .logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--green-500), var(--blue-400));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-links { display: flex; align-items: center; gap: 36px; }
+  .nav-links a {
+    font-size: 0.9rem; font-weight: 500; color: var(--text-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green-500); }
+  .nav-cta {
+    padding: 10px 22px; border-radius: 50px;
+    background: var(--green-500); color: white;
+    font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--green-600); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 120px 60px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, #d4eddf 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, #dceeff 0%, transparent 60%),
+                var(--white);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 50px;
+    background: var(--green-100); border: 1px solid var(--green-200);
+    color: var(--green-600); font-size: 0.8rem; font-weight: 500;
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--green-500); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+  .hero-title {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-title .grad {
+    background: linear-gradient(135deg, var(--green-500) 0%, var(--blue-500) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-tagline {
+    font-size: 1.3rem; font-weight: 300; color: var(--text-muted);
+    font-style: italic; margin-bottom: 20px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .hero-desc {
+    max-width: 560px; font-size: 1.05rem; line-height: 1.75;
+    color: var(--text-muted); margin-bottom: 44px;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px;
+    animation: fadeUp 0.7s 0.6s ease both;
+  }
+  .btn-primary {
+    padding: 16px 36px; border-radius: 50px;
+    background: linear-gradient(135deg, var(--green-500), var(--green-600));
+    color: white; font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    text-decoration: none; border: none; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(45,154,95,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(45,154,95,0.4); }
+  .btn-secondary {
+    padding: 16px 32px; border-radius: 50px;
+    background: transparent; color: var(--text);
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600;
+    text-decoration: none; border: 1.5px solid var(--gray-200);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--green-400); background: var(--green-100); }
+
+  /* Flow diagram */
+  .hero-flow {
+    display: flex; align-items: center; gap: 0;
+    margin-top: 72px; padding: 32px 48px;
+    background: white; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--gray-200);
+    animation: fadeUp 0.8s 0.8s ease both;
+  }
+  .flow-step {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 12px; padding: 0 32px; text-align: center;
+  }
+  .flow-icon {
+    width: 64px; height: 64px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+  }
+  .flow-icon.w { background: linear-gradient(135deg, #e3f0ff, #c9dfff); }
+  .flow-icon.a { background: linear-gradient(135deg, #e8f5ee, #c8e6d4); }
+  .flow-icon.p { background: linear-gradient(135deg, #fff3e3, #ffe0b3); }
+  .flow-icon.m { background: linear-gradient(135deg, #fde8f0, #f9c6d8); }
+  .flow-label { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--text); }
+  .flow-sub { font-size: 0.75rem; color: var(--text-muted); }
+  .flow-arrow { color: var(--gray-400); font-size: 1.4rem; flex-shrink: 0; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 100px 60px; }
+  .section-tag {
+    display: inline-block; padding: 4px 14px; border-radius: 50px;
+    background: var(--green-100); color: var(--green-600);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 800;
+    line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: var(--text-muted); line-height: 1.7;
+    max-width: 500px;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  #how {
+    background: var(--off-white);
+  }
+  .how-inner {
+    max-width: 1100px; margin: 0 auto;
+  }
+  .how-header { text-align: center; margin-bottom: 72px; }
+  .how-header .section-sub { margin: 0 auto; }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  }
+  .step-card {
+    background: white; border-radius: var(--radius-lg);
+    padding: 40px 36px; border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .step-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .step-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green-400), var(--blue-400));
+  }
+  .step-number {
+    font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800;
+    color: var(--gray-200); line-height: 1; margin-bottom: 20px;
+  }
+  .step-icon { font-size: 2.5rem; margin-bottom: 20px; }
+  .step-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+  .step-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+  .step-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chip {
+    padding: 4px 12px; border-radius: 50px;
+    background: var(--green-100); color: var(--green-600);
+    font-size: 0.75rem; font-weight: 500;
+  }
+  .chip.blue { background: var(--blue-100); color: var(--blue-500); }
+
+  /* ─── FEATURES ─── */
+  #features { background: white; }
+  .features-inner { max-width: 1100px; margin: 0 auto; }
+  .features-header { margin-bottom: 64px; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .feature-card {
+    padding: 36px 32px; border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .feature-card:hover {
+    border-color: var(--green-400);
+    box-shadow: 0 0 0 4px rgba(76,175,125,0.08), var(--shadow-md);
+    transform: translateY(-4px);
+  }
+  .feature-icon-wrap {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.7rem; margin-bottom: 24px;
+  }
+  .feature-icon-wrap.g1 { background: linear-gradient(135deg,#e8f5ee,#c8e6d4); }
+  .feature-icon-wrap.g2 { background: linear-gradient(135deg,#e3f0ff,#c9dfff); }
+  .feature-icon-wrap.g3 { background: linear-gradient(135deg,#fde8f0,#f9c6d8); }
+  .feature-icon-wrap.g4 { background: linear-gradient(135deg,#fff8e1,#ffe082); }
+  .feature-icon-wrap.g5 { background: linear-gradient(135deg,#f3e5f5,#e1bee7); }
+  .feature-icon-wrap.g6 { background: linear-gradient(135deg,#e0f7fa,#b2ebf2); }
+  .feature-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+  .feature-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ─── DASHBOARD ─── */
+  #dashboard {
+    background: var(--dark);
+    color: white;
+  }
+  .dash-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: center;
+  }
+  .dash-left .section-tag { background: rgba(76,175,125,0.2); color: #7dd8a8; }
+  .dash-left .section-title { color: white; }
+  .dash-left .section-sub { color: rgba(255,255,255,0.55); max-width: 380px; }
+
+  /* Mock Dashboard */
+  .mock-dash {
+    background: #111f19;
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+  }
+  .mock-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .mock-user { display: flex; align-items: center; gap: 10px; }
+  .mock-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-400), var(--blue-400));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; font-weight: 700; color: white;
+  }
+  .mock-name { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 600; color: white; }
+  .mock-date { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+  .mock-status {
+    padding: 5px 12px; border-radius: 50px;
+    background: rgba(76,175,125,0.2); color: #7dd8a8;
+    font-size: 0.72rem; font-weight: 600; display: flex; align-items: center; gap: 6px;
+  }
+  .mock-status::before { content:''; width:6px;height:6px;border-radius:50%;background:#4caf7d;animation:pulse 2s infinite; }
+
+  /* alert */
+  .mock-alert {
+    background: linear-gradient(135deg, rgba(255,180,50,0.15), rgba(255,100,50,0.1));
+    border: 1px solid rgba(255,180,50,0.3);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .mock-alert .alert-icon { font-size: 1.2rem; }
+  .mock-alert .alert-text { font-size: 0.82rem; color: #ffcc70; line-height: 1.5; }
+  .mock-alert .alert-text strong { color: #ffd89b; font-weight: 600; }
+
+  /* stats */
+  .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+  .stat-card {
+    background: rgba(255,255,255,0.04); border-radius: var(--radius-sm);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 16px 14px;
+  }
+  .stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .stat-val { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 4px; }
+  .stat-badge {
+    display: inline-block; padding: 2px 8px; border-radius: 50px;
+    font-size: 0.65rem; font-weight: 600;
+  }
+  .stat-badge.warn { background: rgba(255,180,50,0.2); color: #ffcc70; }
+  .stat-badge.bad { background: rgba(255,90,90,0.2); color: #ff9090; }
+  .stat-badge.ok { background: rgba(76,175,125,0.2); color: #7dd8a8; }
+
+  /* suggestion */
+  .meal-suggest {
+    background: linear-gradient(135deg, rgba(76,175,125,0.12), rgba(74,144,226,0.08));
+    border: 1px solid rgba(76,175,125,0.25);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex; gap: 14px; align-items: center;
+  }
+  .meal-emoji { font-size: 2.2rem; }
+  .meal-info { flex: 1; }
+  .meal-ai-tag { font-size: 0.65rem; color: #7dd8a8; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .meal-name { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: white; margin-bottom: 4px; }
+  .meal-desc { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+  .meal-score {
+    text-align: center;
+  }
+  .meal-score-val { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: #7dd8a8; }
+  .meal-score-label { font-size: 0.65rem; color: rgba(255,255,255,0.35); }
+
+  /* grocery */
+  .grocery-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 8px;
+  }
+  .grocery-left { display: flex; align-items: center; gap: 10px; }
+  .grocery-icon { font-size: 1.1rem; }
+  .grocery-name { font-size: 0.85rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+  .grocery-reason { font-size: 0.7rem; color: rgba(255,255,255,0.35); }
+  .add-btn {
+    padding: 6px 14px; border-radius: 50px;
+    background: var(--green-500); color: white;
+    font-size: 0.72rem; font-weight: 700;
+    border: none; cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .add-btn:hover { background: var(--green-600); transform: scale(1.05); }
+
+  /* ─── PRICING ─── */
+  #pricing { background: var(--off-white); }
+  .pricing-inner { max-width: 860px; margin: 0 auto; }
+  .pricing-header { text-align: center; margin-bottom: 64px; }
+  .pricing-header .section-sub { margin: 0 auto; }
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .price-card {
+    background: white; border-radius: var(--radius-lg);
+    padding: 44px 40px; border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .price-card.featured {
+    background: linear-gradient(160deg, #0d3d26, #1a5c3a);
+    border-color: transparent;
+    color: white;
+    box-shadow: var(--shadow-lg);
+  }
+  .price-plan { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+  .price-card.featured .price-plan { color: rgba(255,255,255,0.5); }
+  .price-amount {
+    font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+    line-height: 1; margin-bottom: 6px;
+  }
+  .price-period { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 28px; }
+  .price-card.featured .price-period { color: rgba(255,255,255,0.45); }
+  .price-divider { height: 1px; background: var(--gray-200); margin-bottom: 28px; }
+  .price-card.featured .price-divider { background: rgba(255,255,255,0.12); }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+  .price-features li { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; }
+  .price-features li::before { content: '✓'; width: 20px; height: 20px; border-radius: 50%; background: var(--green-100); color: var(--green-600); font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .price-card.featured .price-features li::before { background: rgba(76,175,125,0.25); color: #7dd8a8; }
+  .price-features li.dim { color: var(--text-muted); }
+  .price-features li.dim::before { background: var(--gray-100); color: var(--gray-400); }
+  .price-btn {
+    display: block; width: 100%; padding: 16px;
+    border-radius: 50px; text-align: center; font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .price-btn.outline {
+    border: 1.5px solid var(--gray-200); background: transparent; color: var(--text);
+  }
+  .price-btn.outline:hover { border-color: var(--green-400); background: var(--green-100); }
+  .price-btn.solid {
+    background: white; color: var(--green-600);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .price-btn.solid:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .price-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 50px;
+    background: var(--accent); color: white;
+    font-size: 0.72rem; font-weight: 700; margin-bottom: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: white; }
+  .about-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .about-circle {
+    width: 340px; height: 340px; border-radius: 50%;
+    background: radial-gradient(circle, #e8f5ee, #f7faf8);
+    border: 1px solid var(--green-200);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px;
+    position: relative;
+  }
+  .about-circle-icon { font-size: 5rem; }
+  .about-circle-text {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    color: var(--green-600); text-align: center; line-height: 1.4;
+  }
+  .orbit {
+    position: absolute; border-radius: 50%;
+    border: 1px dashed var(--green-200);
+    animation: orbit-spin 20s linear infinite;
+  }
+  .orbit-1 { width: 420px; height: 420px; }
+  .orbit-2 { width: 500px; height: 500px; animation-direction: reverse; animation-duration: 30s; }
+  @keyframes orbit-spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  .orbit-dot {
+    position: absolute; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--green-400); top: -6px; left: 50%; transform: translateX(-50%);
+    font-size: 1rem; width: auto; height: auto; background: none;
+  }
+
+  .about-pillars { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+  .pillar {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 24px; border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .pillar:hover { border-color: var(--green-400); background: var(--green-100); }
+  .pillar-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
+  .pillar-title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+  .pillar-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.5);
+    padding: 60px 60px 40px;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700;
+    color: white; display: flex; align-items: center; gap: 10px;
+  }
+  .footer-tagline { font-size: 0.85rem; margin-top: 6px; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green-400); }
+  .footer-copy {
+    max-width: 1100px; margin: 24px auto 0;
+    font-size: 0.8rem; text-align: center; color: rgba(255,255,255,0.2);
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    #hero { padding: 110px 24px 60px; }
+    .hero-flow { flex-direction: column; gap: 0; padding: 24px; }
+    .flow-arrow { transform: rotate(90deg); }
+    .steps-grid, .features-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .dash-inner, .about-inner { grid-template-columns: 1fr; gap: 48px; }
+    .about-visual { display: none; }
+    footer { padding: 40px 24px 32px; }
+    .footer-inner { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="rgba(255,255,255,0.9)"/>
+        <path d="M8 12c0-2.21 1.79-4 4-4s4 1.79 4 4-1.79 4-4 4-4-1.79-4-4z" fill="rgba(255,255,255,0.4)"/>
+      </svg>
+    </div>
+    PulsePantry
+  </a>
+  <div class="nav-links">
+    <a href="#how">How it Works</a>
+    <a href="#features">Features</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#about">About</a>
+  </div>
+  <a href="#pricing" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge"><span></span> Now in Beta — Join 5,000+ early adopters</div>
+  <h1 class="hero-title">
+    Bio-Smart<br><span class="grad">Kitchen</span>
+  </h1>
+  <p class="hero-tagline">"Turn your kitchen into a personalized pharmacy."</p>
+  <p class="hero-desc">
+    PulsePantry connects your wearable health data to an AI nutrition engine that manages your pantry, suggests meals in real time, and auto-orders groceries — before your body even asks.
+  </p>
+  <div class="hero-actions">
+    <a href="#pricing" class="btn-primary">Get Started — It's Free</a>
+    <a href="#how" class="btn-secondary">See How It Works →</a>
+  </div>
+
+  <div class="hero-flow">
+    <div class="flow-step">
+      <div class="flow-icon w">⌚</div>
+      <div class="flow-label">Wearable</div>
+      <div class="flow-sub">Apple Health · Fitbit · CGM</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-icon a">🧠</div>
+      <div class="flow-label">AI Engine</div>
+      <div class="flow-sub">Analyzes biometric data</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-icon p">🥦</div>
+      <div class="flow-label">Pantry</div>
+      <div class="flow-sub">Smart inventory tracking</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-icon m">🍽️</div>
+      <div class="flow-label">Meal</div>
+      <div class="flow-sub">Personalized recipe served</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-inner">
+    <div class="how-header reveal">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">From your wrist to your plate<br>in three simple steps</h2>
+      <p class="section-sub">No guesswork. No generic meal plans. Just precise, real-time nutrition guided by your biology.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-number">01</div>
+        <div class="step-icon">📡</div>
+        <div class="step-title">Sync Your Wearables</div>
+        <p class="step-desc">Connect your health devices in seconds. PulsePantry integrates with all major platforms to pull live biometric streams.</p>
+        <div class="step-chips">
+          <span class="chip">Apple Health</span>
+          <span class="chip blue">Fitbit</span>
+          <span class="chip">Dexcom CGM</span>
+          <span class="chip blue">Garmin</span>
+        </div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">02</div>
+        <div class="step-icon">📊</div>
+        <div class="step-title">AI Reads Your Biology</div>
+        <p class="step-desc">Our engine analyses glucose trends, sleep quality, activity levels, micronutrient deficits, and stress markers — continuously.</p>
+        <div class="step-chips">
+          <span class="chip">Glucose</span>
+          <span class="chip blue">Sleep</span>
+          <span class="chip">Magnesium</span>
+          <span class="chip blue">Cortisol</span>
+        </div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">03</div>
+        <div class="step-icon">🛒</div>
+        <div class="step-title">Meals + Auto-Grocery</div>
+        <p class="step-desc">Get hyper-personalized recipes and watch missing ingredients auto-populate your grocery cart — ready to check out in one tap.</p>
+        <div class="step-chips">
+          <span class="chip">Recipe Generation</span>
+          <span class="chip blue">Auto-Cart</span>
+          <span class="chip">Local Delivery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-inner">
+    <div class="features-header reveal">
+      <div class="section-tag">Features</div>
+      <h2 class="section-title">Everything your body needs,<br>automated</h2>
+      <p class="section-sub">A full-stack nutrition operating system designed around your unique biology.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap g1">🧬</div>
+        <div class="feature-title">AI Nutrition Engine</div>
+        <p class="feature-desc">Real-time health analysis that correlates glucose, sleep, and activity data to predict and prevent nutritional gaps before they happen.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap g2">🛒</div>
+        <div class="feature-title">Auto Grocery Sync</div>
+        <p class="feature-desc">Detects missing ingredients from your pantry and automatically adds them to your preferred grocery delivery cart. One click to checkout.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap g3">👨‍👩‍👧</div>
+        <div class="feature-title">Family Health Dashboard</div>
+        <p class="feature-desc">Multi-profile support with individual biometric tracking. Manage nutrition for your whole household from a single unified view.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap g4">✨</div>
+        <div class="feature-title">Crave Engine</div>
+        <p class="feature-desc">Craving chips? Chocolate? Our Crave Engine finds nutritionally equivalent alternatives that satisfy the urge without derailing your health.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap g5">🌿</div>
+        <div class="feature-title">Local Sourcing Mode</div>
+        <p class="feature-desc">Prioritizes seasonal, locally-grown produce from farmers within your area — fresher food, smaller footprint, stronger community.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap g6">🔔</div>
+        <div class="feature-title">Predictive Alerts</div>
+        <p class="feature-desc">Proactive notifications like "glucose drop in 30 minutes" give you time to act — not react. Stay ahead of your body's needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="dash-inner">
+    <div class="dash-left reveal">
+      <div class="section-tag">Live Dashboard</div>
+      <h2 class="section-title">Your health,<br>visualized</h2>
+      <p class="section-sub">See real-time biometric status, AI meal suggestions, and missing grocery items — all in one clean, intuitive interface.</p>
+    </div>
+
+    <div class="mock-dash reveal">
+      <!-- Header -->
+      <div class="mock-header">
+        <div class="mock-user">
+          <div class="mock-avatar">AK</div>
+          <div>
+            <div class="mock-name">Arjun Kumar</div>
+            <div class="mock-date">Mon, April 06 · 9:14 AM</div>
+          </div>
+        </div>
+        <div class="mock-status">Live Sync</div>
+      </div>
+
+      <!-- Alert -->
+      <div class="mock-alert">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-text"><strong>Glucose drop predicted in 30 minutes.</strong> Act now to prevent energy crash.</div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Glucose</div>
+          <div class="stat-val">74</div>
+          <div class="stat-badge warn">Slightly Low</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Magnesium</div>
+          <div class="stat-val">61%</div>
+          <div class="stat-badge bad">Low</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sleep</div>
+          <div class="stat-val">5.2h</div>
+          <div class="stat-badge bad">Poor</div>
+        </div>
+      </div>
+
+      <!-- Meal Suggestion -->
+      <div class="meal-suggest">
+        <div class="meal-emoji">🥤</div>
+        <div class="meal-info">
+          <div class="meal-ai-tag">✦ AI Recommended</div>
+          <div class="meal-name">Banana Oat Smoothie</div>
+          <div class="meal-desc">Stabilises glucose · Boosts magnesium · 340 kcal</div>
+        </div>
+        <div class="meal-score">
+          <div class="meal-score-val">96</div>
+          <div class="meal-score-label">Match Score</div>
+        </div>
+      </div>
+
+      <!-- Grocery -->
+      <div style="font-size:0.72rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;font-weight:600;">Missing Ingredients</div>
+      <div class="grocery-item">
+        <div class="grocery-left">
+          <span class="grocery-icon">🥛</span>
+          <div>
+            <div class="grocery-name">Almond Milk</div>
+            <div class="grocery-reason">For Banana Oat Smoothie</div>
+          </div>
+        </div>
+        <button class="add-btn">+ Add to Cart</button>
+      </div>
+      <div class="grocery-item">
+        <div class="grocery-left">
+          <span class="grocery-icon">🌾</span>
+          <div>
+            <div class="grocery-name">Rolled Oats</div>
+            <div class="grocery-reason">Pantry stock: 0g</div>
+          </div>
+        </div>
+        <button class="add-btn">+ Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-header reveal">
+      <div class="section-tag">Pricing</div>
+      <h2 class="section-title">Start free. Go deeper<br>when you're ready.</h2>
+      <p class="section-sub">No credit card required to begin. Upgrade anytime as your health journey evolves.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-plan">Free Plan</div>
+        <div class="price-amount">₹0</div>
+        <div class="price-period">per month, forever</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Basic recipe suggestions</li>
+          <li>Manual pantry entry</li>
+          <li>1 user profile</li>
+          <li class="dim">AI health analysis</li>
+          <li class="dim">Auto grocery sync</li>
+          <li class="dim">Predictive alerts</li>
+        </ul>
+        <a href="#" class="price-btn outline">Get Started Free</a>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="price-badge">Most Popular</div>
+        <div class="price-plan">Premium Plan</div>
+        <div class="price-amount" style="color:white">₹799</div>
+        <div class="price-period">per month · billed monthly</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Everything in Free</li>
+          <li>Full AI nutrition insights</li>
+          <li>Auto grocery cart sync</li>
+          <li>Predictive health alerts</li>
+          <li>Family dashboard (5 profiles)</li>
+          <li>Local sourcing mode</li>
+        </ul>
+        <a href="#" class="price-btn solid">Start 14-Day Free Trial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-left reveal">
+      <div class="section-tag">Our Vision</div>
+      <h2 class="section-title">Food as<br>Medicine</h2>
+      <p style="font-size:1.05rem;color:var(--text-muted);line-height:1.75;margin-bottom:40px;">
+        Hippocrates said it 2,400 years ago. We're building the technology to finally make it real — personalized, automated, and effortless.
+      </p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🔬</div>
+          <div>
+            <div class="pillar-title">Proactive, Not Reactive</div>
+            <p class="pillar-text">We predict deficiencies before symptoms appear, giving your body what it needs when it needs it — not after damage is done.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🤖</div>
+          <div>
+            <div class="pillar-title">Radical Automation</div>
+            <p class="pillar-text">From biometric scan to grocery delivery, PulsePantry removes every friction point between your health data and your dinner plate.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🌍</div>
+          <div>
+            <div class="pillar-title">Nourishment for Everyone</div>
+            <p class="pillar-text">We believe precision nutrition shouldn't be a luxury. Our mission is to make personalized health accessible to every family, everywhere.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="orbit orbit-1"><span class="orbit-dot">🧬</span></div>
+      <div class="orbit orbit-2"><span class="orbit-dot">🍎</span></div>
+      <div class="about-circle">
+        <div class="about-circle-icon">🫀</div>
+        <div class="about-circle-text">Food as<br>Medicine</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">
+        <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#4caf7d,#4a90e2);display:flex;align-items:center;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4" fill="rgba(255,255,255,0.4)"/></svg>
+        </div>
+        PulsePantry
+      </div>
+      <div class="footer-tagline">Bio-Smart Kitchen · Nutrition Intelligence Platform</div>
+    </div>
+    <div class="footer-links">
+      <a href="#how">How It Works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#">Privacy</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 PulsePantry Inc. All rights reserved. · Built with ❤️ for healthier humans.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Add to cart button
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓ Added';
+      this.style.background = '#1d7a48';
+      setTimeout(() => {
+        this.textContent = '+ Add to Cart';
+        this.style.background = '';
+      }, 2000);
+    });
+  });
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--green-500)' : '';
+    });
+  });
+</script>
+</body>
+</html>
